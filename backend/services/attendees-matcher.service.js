@@ -53,16 +53,17 @@ module.exports = {
             const { summary, content } = await ctx.call('translator.translate', {
               template: {
                 summary: {
-                  en: `Add {{{profile.vcard:given-name}}} to your network`,
-                  fr: `Ajoutez {{{profile.vcard:given-name}}} à votre réseau`
+                  en: `Add {{#if profile.vcard:given-name}}{{{profile.vcard:given-name}}}{{else}}{{{attendee.preferredUsername}}}{{/if}} to your network`,
+                  fr: `Ajoutez {{#if profile.vcard:given-name}}{{{profile.vcard:given-name}}}{{else}}{{{attendee.preferredUsername}}}{{/if}} à votre réseau`
                 },
                 content: {
-                  en: `Following the event {{{event.name}}}, you may add {{{profile.vcard:given-name}}} to your network.`,
-                  fr: `Suite à la rencontre {{{event.name}}}, vous avez la possibilité d'ajouter {{{profile.vcard:given-name}}} à vos contacts.`
+                  en: `Following the event {{{event.name}}}, you may add {{#if profile.vcard:given-name}}{{{profile.vcard:given-name}}}{{else}}{{{attendee.preferredUsername}}}{{/if}} to your network.`,
+                  fr: `Suite à la rencontre {{{event.name}}}, vous avez la possibilité d'ajouter {{#if profile.vcard:given-name}}{{{profile.vcard:given-name}}}{{else}}{{{attendee.preferredUsername}}}{{/if}} à vos contacts.`
                 }
               },
               templateParams: {
                 event,
+                attendee: attendees[attendeeUri],
                 profile: profiles[attendeeUri]
               },
               actorUri: otherAttendeeUri

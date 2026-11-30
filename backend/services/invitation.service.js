@@ -24,8 +24,8 @@ module.exports = {
           await ctx.call('pod-notifications.send', {
             template: {
               title: {
-                en: `{{{emitterProfile.vcard:given-name}}} invites you to an event "{{{activity.object.name}}}"`,
-                fr: `{{{emitterProfile.vcard:given-name}}} vous invite à une rencontre "{{{activity.object.name}}}"`
+                en: `{{#if emitterProfile.vcard:given-name}}{{{emitterProfile.vcard:given-name}}}{{else}}{{{emitter.preferredUsername}}}{{/if}} invites you to an event "{{{activity.object.name}}}"`,
+                fr: `{{#if emitterProfile.vcard:given-name}}{{{emitterProfile.vcard:given-name}}}{{else}}{{{emitter.preferredUsername}}}{{/if}} vous invite à une rencontre "{{{activity.object.name}}}"`
               },
               actions: [
                 {
