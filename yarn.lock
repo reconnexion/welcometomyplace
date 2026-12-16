@@ -2,41 +2,45 @@
 # yarn lockfile v1
 
 
-"@activitypods/agent@2.4.0-next.2":
-  version "2.4.0-next.2"
-  resolved "https://registry.yarnpkg.com/@activitypods/agent/-/agent-2.4.0-next.2.tgz#6f8af98ffce793602f02bf7a7fb7c9d00f8d456b"
-  integrity sha512-lgwTjq5mR3ZxD6Hc35g5TBHhAU4B5fEdmw18qmIZ32f2HBMDBJem1A2lWafOkTE13Evm+nRymqxrMmMeCygMRw==
+"@activitypods/agent@2.4.0-next.3":
+  version "2.4.0-next.3"
+  resolved "https://registry.yarnpkg.com/@activitypods/agent/-/agent-2.4.0-next.3.tgz#04d0d14ccc4c446de57c0aa42753add8767a105d"
+  integrity sha512-MM3FPiTchBnLnHE2IkcLDKcCfmwpWJ/tgX/WxyHoXYmpUJgmZHGKMbWiHJdpLh9ms+fymXw0/9fnKBHRJCSMzg==
   dependencies:
-    "@activitypods/app-manifest" "2.4.0-next.2"
+    "@activitypods/app-manifest" "2.4.0-next.3"
+    "@rdfjs/data-model" "^2.1.1"
+    "@rdfjs/types" "^2.0.1"
     express "^5.1.0"
+    handlebars "^4.7.7"
     http-proxy-middleware "^3.0.5"
-    moleculer "^0.14.35"
+    jsonld "^8.0.0"
     moleculer-web "^0.10.7"
+    speakingurl "^14.0.1"
 
-"@activitypods/app-manifest@2.4.0-next.2":
-  version "2.4.0-next.2"
-  resolved "https://registry.yarnpkg.com/@activitypods/app-manifest/-/app-manifest-2.4.0-next.2.tgz#1a7d95de914e2bd68172d29ed50e924f9ff8ca5f"
-  integrity sha512-PpiBHsNv8ugrI7a+sK62i5DcVJwMyWI/SoTKgkluRTElKyq3osVrDbpX1WRFBVpR//6RhqXRD5dYN1uQj41nng==
+"@activitypods/app-manifest@2.4.0-next.3":
+  version "2.4.0-next.3"
+  resolved "https://registry.yarnpkg.com/@activitypods/app-manifest/-/app-manifest-2.4.0-next.3.tgz#925c2e7a0dec5602552465a2c75432c776569089"
+  integrity sha512-MvwTwdR2ehUVQMYs6+fUGqsYbMwrMaOweyDjB5ty15VzVz7kuh97RXR1nE2/nZIbnnILetoYyQdSBnG8DkXBZQ==
 
-"@activitypods/refine-antd@2.4.0-next.2":
-  version "2.4.0-next.2"
-  resolved "https://registry.yarnpkg.com/@activitypods/refine-antd/-/refine-antd-2.4.0-next.2.tgz#3ee87ddf55549fb18b0ea75e6f23e36b573652c9"
-  integrity sha512-MFITIesnb0rSdJSbBIAlZdgMMEaHyDlHy7v1Vpp4wdrCTyju/svelc1DtrXdzxlgt1hmuNKMhwtsS79UxhGE9Q==
+"@activitypods/refine-antd@2.4.0-next.3":
+  version "2.4.0-next.3"
+  resolved "https://registry.yarnpkg.com/@activitypods/refine-antd/-/refine-antd-2.4.0-next.3.tgz#3f3e800e9fd224c8546f654bc139baa4707f2064"
+  integrity sha512-uljDBI3XmRUKbky299+pBH/USDFr7nLZr6yE5HkCcdruGFz/RDUhogCscaAMBa7YlyylzAHjuNJSmkG6zhyFFQ==
   dependencies:
-    "@activitypods/refine-hooks" "2.4.0-next.2"
-    "@activitypods/refine-providers" "2.4.0-next.2"
+    "@activitypods/refine-hooks" "2.4.0-next.3"
+    "@activitypods/refine-providers" "2.4.0-next.3"
 
-"@activitypods/refine-hooks@2.4.0-next.2":
-  version "2.4.0-next.2"
-  resolved "https://registry.yarnpkg.com/@activitypods/refine-hooks/-/refine-hooks-2.4.0-next.2.tgz#39d089471ac57d2757e2b031643dfb1933dc9f61"
-  integrity sha512-wGxMAIckFajqeENwTL7TWf8se3hOaox9zDwKYfcaswvwakNNFQiruir89cyI7Qw3/ErTrpMIRxJP1SYSMYeEtw==
+"@activitypods/refine-hooks@2.4.0-next.3":
+  version "2.4.0-next.3"
+  resolved "https://registry.yarnpkg.com/@activitypods/refine-hooks/-/refine-hooks-2.4.0-next.3.tgz#9b0c3ee560eb0a2e02fb57634b7dd569a3ee31ff"
+  integrity sha512-hl2Ok/KVNWfNKjV7KdiAcDfgNzT3ocI11/8HNYklqJFnx/JQsb3bJFxLNEGuCc2CKAe5yWZVN5hY3D/8v1Wt6g==
   dependencies:
-    "@activitypods/refine-providers" "2.4.0-next.2"
+    "@activitypods/refine-providers" "2.4.0-next.3"
 
-"@activitypods/refine-providers@2.4.0-next.2":
-  version "2.4.0-next.2"
-  resolved "https://registry.yarnpkg.com/@activitypods/refine-providers/-/refine-providers-2.4.0-next.2.tgz#9f37d1f69e6dc26633dd41fcdb1b36fea248e710"
-  integrity sha512-VT4ItehHnXbB6K1foCJaOmmoDVBVJr8o7OxyHsBhqZge7e6P0PlBGgeW5OTv9Zq0Y+i/PD+bNQRpdWEyksc9sQ==
+"@activitypods/refine-providers@2.4.0-next.3":
+  version "2.4.0-next.3"
+  resolved "https://registry.yarnpkg.com/@activitypods/refine-providers/-/refine-providers-2.4.0-next.3.tgz#aeb5d301b3c96b5ac345d14883340ac5a5bc8b02"
+  integrity sha512-CG4wVfP//blJHjvHelOhQ296mAtHmTQakv2yBFB/M1Unu4R9vQo7PazgkezNnRiWFz1I+Z9g+B0Redl8iFE4Dg==
   dependencies:
     http-link-header "^1.1.3"
     jsonld "^8.0.0"
@@ -728,7 +732,7 @@
   resolved "https://registry.yarnpkg.com/@rdfjs/data-model/-/data-model-2.1.2.tgz#5757c65909d8f35634d680cbb41a742f02f87961"
   integrity sha512-yoSVlyCltqbaCTse3uSdf5Vo3q4UskcTm+3klaUQTwOq7Z5aCZLtLPZatXTPzr+S0WEcjTZvD++A+r3QmgamsA==
 
-"@rdfjs/types@*":
+"@rdfjs/types@*", "@rdfjs/types@^2.0.1":
   version "2.0.1"
   resolved "https://registry.yarnpkg.com/@rdfjs/types/-/types-2.0.1.tgz#f10b50ceffff00b961c4265e60ac9f74550251da"
   integrity sha512-uyAzpugX7KekAXAHq26m3JlUIZJOC0uSBhpnefGV5i15bevDyyejoB7I+9MKeUrzXD8OOUI3+4FeV1wwQr5ihA==
@@ -1791,6 +1795,18 @@ gopd@^1.2.0:
   resolved "https://registry.yarnpkg.com/gopd/-/gopd-1.2.0.tgz#89f56b8217bdbc8802bd299df6d7f1081d7e51a1"
   integrity sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==
 
+handlebars@^4.7.7:
+  version "4.7.10"
+  resolved "https://registry.yarnpkg.com/handlebars/-/handlebars-4.7.10.tgz#12419ea1b41391b3ffcf003f2164dcbce090c417"
+  integrity sha512-P5VJMVM7qgBn6vjXMw8WG9uVI+ncf2pi72j4de4yz5ZULLj2RGqLYaKOYGsgyrViQ0tePOVlN1tDCCXXtFqXKg==
+  dependencies:
+    minimist "^1.2.8"
+    neo-async "^2.6.2"
+    source-map "^0.6.1"
+    wordwrap "^1.0.0"
+  optionalDependencies:
+    uglify-js "^3.1.4"
+
 has-flag@^3.0.0:
   version "3.0.0"
   resolved "https://registry.yarnpkg.com/has-flag/-/has-flag-3.0.0.tgz#b5d454dc2199ae225699f3467e5a07f3b955bafd"
@@ -2316,6 +2332,11 @@ minimatch@^3.1.1:
   dependencies:
     brace-expansion "^1.1.7"
 
+minimist@^1.2.8:
+  version "1.2.8"
+  resolved "https://registry.yarnpkg.com/minimist/-/minimist-1.2.8.tgz#c1a464e7693302e082a075cee0c057741ac4772c"
+  integrity sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==
+
 moleculer-web@^0.10.7:
   version "0.10.8"
   resolved "https://registry.yarnpkg.com/moleculer-web/-/moleculer-web-0.10.8.tgz#1b13528a592d53e8f104e43dcff3efbc4bcddd92"
@@ -2375,6 +2396,11 @@ negotiator@^1.0.0:
   integrity sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==
   dependencies:
     content-type "^2.1.0"
+
+neo-async@^2.6.2:
+  version "2.6.2"
+  resolved "https://registry.yarnpkg.com/neo-async/-/neo-async-2.6.2.tgz#b4aafb93e3aeb2d8174ca53cf163ab7d7308305f"
+  integrity sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==
 
 node-domexception@^1.0.0:
   version "1.0.0"
@@ -3257,10 +3283,20 @@ source-map-js@^1.2.1:
   resolved "https://registry.yarnpkg.com/source-map-js/-/source-map-js-1.2.1.tgz#1ce5650fddd87abc099eda37dcff024c2667ae46"
   integrity sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==
 
+source-map@^0.6.1:
+  version "0.6.1"
+  resolved "https://registry.yarnpkg.com/source-map/-/source-map-0.6.1.tgz#74722af32e9614e9c287a8d0bbde48b5e2f1a263"
+  integrity sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==
+
 space-separated-tokens@^1.1.0:
   version "1.1.5"
   resolved "https://registry.yarnpkg.com/space-separated-tokens/-/space-separated-tokens-1.1.5.tgz#85f32c3d10d9682007e917414ddc5c26d1aa6899"
   integrity sha512-q/JSVd1Lptzhf5bkYm4ob4iWPjx0KiRe3sRFBNrVqbJkFaBm5vbbowy1mymoPNLRa52+oadOhJ+K49wsSeSjTA==
+
+speakingurl@^14.0.1:
+  version "14.0.1"
+  resolved "https://registry.yarnpkg.com/speakingurl/-/speakingurl-14.0.1.tgz#f37ec8ddc4ab98e9600c1c9ec324a8c48d772a53"
+  integrity sha512-1POYv7uv2gXoyGFpBCmpDVSNV74IfsWlDW216UPjbWufNf+bSU6GdbDsxdcxtfwb4xlI3yxzOTKClUosxARYrQ==
 
 stackframe@^1.3.4:
   version "1.3.4"
@@ -3427,6 +3463,11 @@ typescript@^5.8.3:
   resolved "https://registry.yarnpkg.com/typescript/-/typescript-5.9.3.tgz#5b4f59e15310ab17a216f5d6cf53ee476ede670f"
   integrity sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==
 
+uglify-js@^3.1.4:
+  version "3.19.3"
+  resolved "https://registry.yarnpkg.com/uglify-js/-/uglify-js-3.19.3.tgz#82315e9bbc6f2b25888858acd1fff8441035b77f"
+  integrity sha512-v3Xu+yuwBXisp6QYTcH4UbH+xYJXqnq2m/LtQVWKWzYc1iehYnLixoQDN9FH6/j9/oybfd6W9Ghwkl8+UMKTKQ==
+
 "undici-types@>=7.24.0 <7.24.7":
   version "7.24.6"
   resolved "https://registry.yarnpkg.com/undici-types/-/undici-types-7.24.6.tgz#61275b485d7fd4e9d269c7cf04ec2873c9cc0f91"
@@ -3581,6 +3622,11 @@ whatwg-url@^5.0.0:
   dependencies:
     tr46 "~0.0.3"
     webidl-conversions "^3.0.0"
+
+wordwrap@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/wordwrap/-/wordwrap-1.0.0.tgz#27584810891456a4171c8d0226441ade90cbcaeb"
+  integrity sha512-gvVzJFlPycKc5dZN4yPkP8w7Dc37BtP1yczEneOb4uq34pXZcvrtRTmWV8W+Ume+XCxKgbjM+nevkyFPMybd4Q==
 
 wrap-ansi@^7.0.0:
   version "7.0.0"
