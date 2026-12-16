@@ -1,19 +1,19 @@
-import { useOne } from '@refinedev/core';
+import { useGetIdentity, useOne } from '@refinedev/core';
 
-import useOwnActor from './useOwnActor';
-import type { ProfileRecord } from '../types';
+import type { Identity, ProfileRecord } from '../types';
 
 /** The logged-in user's own Profile record (`actor.url` on the WebID document points to it). */
 const useOwnProfile = () => {
-  const { data: ownActor, isLoading: isActorLoading } = useOwnActor();
+  const { data: identity, isLoading: isIdentityLoading } = useGetIdentity<Identity>();
+  const profileUri = identity?.webIdData?.url;
 
   const { result, query } = useOne<ProfileRecord>({
     resource: 'profile',
-    id: ownActor?.url,
-    queryOptions: { enabled: !!ownActor?.url }
+    id: profileUri,
+    queryOptions: { enabled: !!profileUri }
   });
 
-  return { data: result, isLoading: isActorLoading || query.isLoading };
+  return { data: result, isLoading: isIdentityLoading || query.isLoading };
 };
 
 export default useOwnProfile;

@@ -1,9 +1,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useGetIdentity } from '@refinedev/core';
 import { arrayOf } from '@activitypods/refine-providers/utils';
 
 import { authProvider, readResource } from '../providers';
 import { getCurrentCapabilityToken } from '../utils/capability';
-import useOwnActor from './useOwnActor';
+import type { Identity } from '../types';
 
 // A stable reference for "no items yet" — `?? []` would create a new array on every call, which
 // breaks anything depending on referential stability (e.g. ShareDialog's `useEffect(() => {...},
@@ -19,7 +20,7 @@ const EMPTY_ITEMS: string[] = [];
  * a single page fetch is enough, following the collection's `first` page if it has one).
  */
 const useActivityCollection = (predicateOrUri?: string) => {
-  const { data: ownActor } = useOwnActor();
+  const { data: identity } = useGetIdentity<Identity>();
   // Falls back to a public event link's credential, so a logged-out visitor reads what the link
   // grants. Several of these collections are public anyway (`apods:attendees` carries
   // `acl:agentClass foaf:Agent`), which is why the query must run with no token at all too.
@@ -27,7 +28,7 @@ const useActivityCollection = (predicateOrUri?: string) => {
   const queryClient = useQueryClient();
 
   const isUri = predicateOrUri?.startsWith('http');
-  const collectionUri = isUri ? predicateOrUri : predicateOrUri ? ownActor?.[predicateOrUri] : undefined;
+  const collectionUri = isUri ? predicateOrUri : predicateOrUri ? identity?.webIdData?.[predicateOrUri] : undefined;
 
   const queryKey = ['activity-collection', collectionUri, !!token];
 

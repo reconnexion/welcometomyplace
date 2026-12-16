@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import { useGetIdentity } from '@refinedev/core';
 import { BackgroundChecks } from '@activitypods/refine-antd';
 
-import useOwnActor from '../../hooks/useOwnActor';
 import AppBar, { APP_BAR_HEIGHT } from './AppBar';
 import ScrollToTop from './ScrollToTop';
+import type { Identity } from '../../types';
 
 /**
  * Chrome around every page but the home/login/signup ones: the (always-opaque) app bar plus top
@@ -14,9 +15,9 @@ import ScrollToTop from './ScrollToTop';
  * that applies while logged out: public pages (formats, shared event links) render as usual.
  */
 const PageLayout = ({ children }: { children: ReactNode }) => {
-  // `listeningTo` is empty until the actor document is loaded; the checks re-run once it is.
-  const { data: ownActor } = useOwnActor();
-  const listeningTo = [ownActor?.inbox, ownActor?.outbox].filter((uri): uri is string => !!uri);
+  // `listeningTo` is empty until the identity is loaded; the checks re-run once it is.
+  const { data: identity } = useGetIdentity<Identity>();
+  const listeningTo = [identity?.webIdData?.inbox, identity?.webIdData?.outbox].filter((uri): uri is string => !!uri);
 
   return (
     <BackgroundChecks listeningTo={listeningTo}>

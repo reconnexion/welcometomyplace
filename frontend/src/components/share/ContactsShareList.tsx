@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useGetIdentity, useInfiniteList, useList } from '@refinedev/core';
+import { useGetIdentity, useInfiniteList } from '@refinedev/core';
 import { Alert, Input, List, Spin } from 'antd';
 
 import ContactItem from './ContactItem';
-import GroupContactsItem from './GroupContactsItem';
-import type { GroupRecord, Identity, InvitationState, ProfileRecord } from '../../types';
+import RoleContactsItem from './RoleContactsItem';
+import useRoles from '../../hooks/useRoles';
+import type { Identity, InvitationState, ProfileRecord, RoleRecord } from '../../types';
 
 type Props = {
   invitations: Record<string, InvitationState>;
@@ -14,7 +15,7 @@ type Props = {
   onChange: (invitations: Record<string, InvitationState>) => void;
 };
 
-/** Contacts are searched and paged by the Pod, and loaded while scrolling. Groups are few, so they
+/** Contacts are searched and paged by the Pod, and loaded while scrolling. Roles are few, so they
  *  are all fetched and filtered in memory. */
 const ContactsShareList = ({ invitations, organizerUri, isCreator, onChange }: Props) => {
   const { t } = useTranslation();
@@ -35,11 +36,7 @@ const ContactsShareList = ({ invitations, organizerUri, isCreator, onChange }: P
     filters: debouncedSearch ? [{ field: 'vcard:given-name', operator: 'contains', value: debouncedSearch }] : []
   });
   const { fetchNextPage, isFetchingNextPage } = profilesQuery;
-  const { result: groupsResult, query: groupsQuery } = useList<GroupRecord>({
-    resource: 'group',
-    pagination: { mode: 'off' },
-    sorters: [{ field: 'vcard:label', order: 'asc' }]
-  });
+  const { roles: allRoles, isLoading: isRolesLoading } = useRoles();
 
   const profiles = useMemo(
     () =>
@@ -49,15 +46,15 @@ const ContactsShareList = ({ invitations, organizerUri, isCreator, onChange }: P
     [profilesResult.data, organizerUri, identity]
   );
 
-  const groups = useMemo(
+  const roles = useMemo(
     () =>
-      groupsResult.data.filter((group: GroupRecord) =>
-        (group['vcard:label'] || '').toLowerCase().includes(debouncedSearch.toLowerCase())
-      ),
-    [groupsResult, debouncedSearch]
+      allRoles
+        .filter((role: RoleRecord) => role.label.toLowerCase().includes(debouncedSearch.toLowerCase()))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    [allRoles, debouncedSearch]
   );
 
-  const isLoading = profilesQuery.isLoading || groupsQuery.isLoading;
+  const isLoading = profilesQuery.isLoading || isRolesLoading;
 
   // Load the next page before the end of the list is reached: as soon as less than one visible
   // height of contacts is left below, so that scrolling doesn't stop on a spinner
@@ -89,16 +86,16 @@ const ContactsShareList = ({ invitations, organizerUri, isCreator, onChange }: P
       >
         <List
           dataSource={[
-            ...groups.map(g => ({ type: 'group' as const, record: g })),
+            ...roles.map(r => ({ type: 'role' as const, record: r })),
             ...profiles.map(p => ({ type: 'profile' as const, record: p }))
           ]}
           loading={isLoading}
           locale={{ emptyText: ' ' }}
           renderItem={item =>
-            item.type === 'group' ? (
-              <GroupContactsItem
-                key={item.record.id}
-                group={item.record}
+            item.type === 'role' ? (
+              <RoleContactsItem
+                key={item.record.uri}
+                role={item.record}
                 invitations={invitations}
                 isCreator={isCreator}
                 onChange={onChange}
@@ -120,7 +117,7 @@ const ContactsShareList = ({ invitations, organizerUri, isCreator, onChange }: P
           </div>
         )}
       </div>
-      {!isLoading && profiles.length === 0 && groups.length === 0 && (
+      {!isLoading && profiles.length === 0 && roles.length === 0 && (
         <Alert
           type="warning"
           showIcon

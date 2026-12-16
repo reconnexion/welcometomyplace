@@ -16,7 +16,7 @@ const AddressAutocomplete = ({ value, onChange }: Props) => {
   const { t, i18n } = useTranslation();
   const [keyword, setKeyword] = useState(value?.['vcard:given-name'] ?? '');
   const [features, setFeatures] = useState<MapboxFeature[]>([]);
-  const throttleRef = useRef<ReturnType<typeof setTimeout>>();
+  const throttleRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     if (!keyword || keyword === value?.['vcard:given-name']) return;

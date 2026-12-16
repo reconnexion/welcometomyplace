@@ -3,13 +3,17 @@ import { initReactI18next } from 'react-i18next';
 import type { I18nProvider } from '@refinedev/core';
 import dayjs from 'dayjs';
 import 'dayjs/locale/fr';
+import { englishMessages, frenchMessages, mergeMessages } from '@activitypods/refine-antd';
 
 import { APP_LANG } from '../config/env';
 import en from './locales/en.json';
 import fr from './locales/fr.json';
 
 i18next.use(initReactI18next).init({
-  resources: { en: { translation: en }, fr: { translation: fr } },
+  resources: {
+    en: { translation: mergeMessages(englishMessages, en) },
+    fr: { translation: mergeMessages(frenchMessages, fr) }
+  },
   lng: APP_LANG,
   fallbackLng: 'en',
   interpolation: { escapeValue: false }

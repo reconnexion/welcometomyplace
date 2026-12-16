@@ -1,19 +1,19 @@
 {
-  "name": "welcometomyplace-frontend",
+  "name": "frontend",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "start": "vite",
-    "build": "tsc -b && vite build",
-    "serve": "vite preview",
-    "type-check": "tsc --noEmit"
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@activitypods/refine-antd": "^2.3.2",
-    "@activitypods/refine-hooks": "^2.3.2",
-    "@activitypods/refine-providers": "^2.3.2",
+    "@activitypods/refine-antd": "2.4.0-next.2",
+    "@activitypods/refine-hooks": "2.4.0-next.2",
+    "@activitypods/refine-providers": "2.4.0-next.2",
     "@ant-design/icons": "^5.5.1",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
     "@refinedev/antd": "^6.0.3",
     "@refinedev/core": "^5.0.12",
     "@refinedev/react-router": "^2.0.4",
@@ -24,25 +24,20 @@
     "leaflet": "^1.9.4",
     "leaflet-defaulticon-compatibility": "^0.1.2",
     "markdown-to-jsx": "^7.7.2",
-    "react": "^18.2.0",
-    "react-copy-to-clipboard": "^5.1.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
     "react-i18next": "^15.4.0",
-    "react-leaflet": "^4.2.1",
+    "react-leaflet": "^5.0.0",
     "react-router": "^7.0.2"
   },
   "devDependencies": {
+    "@activitypods/app-manifest": "2.4.0-next.2",
     "@types/leaflet": "^1.9.14",
     "@types/node": "^20",
-    "@types/react": "^18.2.0",
-    "@types/react-copy-to-clipboard": "^5.0.7",
-    "@types/react-dom": "^18.2.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.2.1",
     "typescript": "^5.8.3",
     "vite": "^5.4.15"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  }
 }

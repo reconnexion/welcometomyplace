@@ -22,31 +22,6 @@ const EVENT_LINK_NAME = 'Event Link';
 
 export type Capability = Record<string, any>;
 
-/**
- * Query the Pod's own SPARQL endpoint, with the user's token. This is how credentials have to be
- * looked up: the credentials container deliberately grants read access to nobody (see
- * `VCCredentialsContainer`'s `permissions` in `@semapps/crypto`, which only ever returns an
- * `anyUser` entry, false on a Pod provider), so it cannot be listed even by its owner. The
- * ActivityPods frontend reaches its own invite-link credentials the same way — react-admin's
- * semantic data provider sends `getList` through `fetchSparqlEndpoints` unless a resource opts
- * into `list.fetchContainer`, which `VerifiableCredential` doesn't.
- */
-const sparqlSelect = async (webId: string, token: string, query: string): Promise<any[]> => {
-  const response = await fetch(urlJoin(webId, 'sparql'), {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/sparql-query',
-      Accept: 'application/sparql-results+json',
-      Authorization: `Bearer ${token}`
-    },
-    body: query
-  });
-  if (!response.ok) throw new Error(`Could not query ${webId}'s SPARQL endpoint (${response.status})`);
-  const json = await response.json();
-  // ActivityPods answers with a plain array of bindings rather than the SPARQL JSON envelope
-  return Array.isArray(json) ? json : (json?.results?.bindings ?? []);
-};
-
 const vcApiUri = (webId: string, path: string) => urlJoin(urlJoin(webId, VC_API_PATH), path);
 
 const base64urlEncode = (str: string) => {
@@ -189,24 +164,13 @@ export const findEventLinkCapability = async ({
   token: string;
   eventUri: string;
 }): Promise<Capability | null> => {
-  const rows = await sparqlSelect(
-    webId,
-    token,
-    `PREFIX cred: <https://www.w3.org/2018/credentials#>
-     PREFIX schema: <https://schema.org/>
-     SELECT ?vc WHERE { ?vc a cred:VerifiableCredential ; schema:name "${EVENT_LINK_NAME}" }`
+  // Only the credentials issued by this app are returned
+  const { json } = await fetchJson(vcApiUri(webId, 'credentials'), {}, token);
+  return (
+    arrayOf(json).find(
+      (capability: Capability) => capability.name === EVENT_LINK_NAME && grantsJoinOn(capability, eventUri)
+    ) ?? null
   );
-
-  for (const row of rows) {
-    const uri = row?.vc?.value;
-    if (!uri) continue;
-    // Which event a credential covers can only be read from its HTTP representation: the SPARQL
-    // endpoint hands back the nested grant as blank nodes, losing the URIs it points at.
-    const { json } = await fetchJson(uri, {}, token);
-    if (grantsJoinOn(json, eventUri)) return json;
-  }
-
-  return null;
 };
 
 export const revokeCapability = (capabilityUri: string, token: string) =>

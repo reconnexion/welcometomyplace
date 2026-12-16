@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useGetIdentity } from '@refinedev/core';
 
 import { authProvider } from '../providers';
-import useOwnActor from './useOwnActor';
 import {
   eventLinkUrl,
   findEventLinkCapability,
@@ -10,7 +10,7 @@ import {
   revokeCapability,
   type Capability
 } from '../utils/capability';
-import type { EventRecord } from '../types';
+import type { EventRecord, Identity } from '../types';
 
 /** Resources a holder of the link must be able to read for the event page to render fully —
  *  including the organizer's profile, which is where their display name lives (the actor document
@@ -37,7 +37,7 @@ const grantedResources = (event: EventRecord, webId: string, profileUri?: string
  */
 const useEventPublicLink = (event: EventRecord) => {
   const session = authProvider.getSession();
-  const { data: ownActor } = useOwnActor();
+  const { data: identity } = useGetIdentity<Identity>();
   const queryClient = useQueryClient();
   const queryKey = ['event-public-link', event.id];
 
@@ -46,7 +46,7 @@ const useEventPublicLink = (event: EventRecord) => {
     queryFn: () =>
       findEventLinkCapability({ webId: session!.webId, token: session!.token, eventUri: event.id }),
     enabled: !!session,
-    // A failure here (SPARQL endpoint unreachable, credential deleted underneath us) will not
+    // A failure here (credentials not readable, e.g. the app was registered without the right) will not
     // fix itself on retry, and the dialog has a sensible empty state, so don't spin on it.
     retry: false
   });
@@ -59,7 +59,7 @@ const useEventPublicLink = (event: EventRecord) => {
         webId: session!.webId,
         token: session!.token,
         eventUri: event.id,
-        accessTo: grantedResources(event, session!.webId, ownActor?.url)
+        accessTo: grantedResources(event, session!.webId, identity?.webIdData?.url)
       }),
     onSuccess: setCapability
   });

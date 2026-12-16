@@ -1,0 +1,84 @@
+[
+  {
+    "slug": "conviviality",
+    "label": "Conviviality"
+  },
+  {
+    "slug": "empowerment",
+    "label": "Empowerment"
+  },
+  {
+    "slug": "open-mindedness",
+    "label": "Open-mindedness"
+  },
+  {
+    "slug": "open-terrace",
+    "label": "Open terrace",
+    "parent": "conviviality"
+  },
+  {
+    "slug": "restaurant",
+    "label": "Restaurant",
+    "parent": "conviviality"
+  },
+  {
+    "slug": "talk",
+    "label": "Talk",
+    "parent": "open-mindedness"
+  },
+  {
+    "slug": "songs",
+    "label": "Songs",
+    "parent": "conviviality"
+  },
+  {
+    "slug": "co-development",
+    "label": "Co-development",
+    "parent": "empowerment"
+  },
+  {
+    "slug": "talk-circle",
+    "label": "Talk circle",
+    "parent": "open-mindedness"
+  },
+  {
+    "slug": "cinema",
+    "label": "Cinema",
+    "parent": "open-mindedness"
+  },
+  {
+    "slug": "co-learning",
+    "label": "Co-learning",
+    "parent": "empowerment"
+  },
+  {
+    "slug": "games",
+    "label": "Games",
+    "parent": "conviviality"
+  },
+  {
+    "slug": "training",
+    "label": "Training",
+    "parent": "empowerment"
+  },
+  {
+    "slug": "music",
+    "label": "Music",
+    "parent": "conviviality"
+  },
+  {
+    "slug": "book-club",
+    "label": "Book club",
+    "parent": "open-mindedness"
+  },
+  {
+    "slug": "theatre",
+    "label": "Theatre",
+    "parent": "conviviality"
+  },
+  {
+    "slug": "shared-meal",
+    "label": "Shared meal",
+    "parent": "conviviality"
+  }
+]

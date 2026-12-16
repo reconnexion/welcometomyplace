@@ -1,9 +1,4 @@
-/** The identity shape returned by `@activitypods/refine-providers`'s `authProvider.getIdentity()`. */
-export type Identity = {
-  id: string;
-  name: string;
-  avatar?: string;
-};
+export type { Identity } from '@activitypods/refine-providers';
 
 export type EventRecord = {
   id: string;
@@ -58,12 +53,13 @@ export type ProfileRecord = {
   [key: string]: any;
 };
 
-export type GroupRecord = {
+/** As returned by the roles endpoint of the Pod provider */
+export type RoleRecord = {
   id: string;
-  'vcard:label'?: string;
-  'vcard:photo'?: string;
-  'vcard:hasMember'?: string | string[];
-  [key: string]: any;
+  uri: string;
+  label: string;
+  isSystemRole: boolean;
+  members: string[];
 };
 
 export type InvitationState = {

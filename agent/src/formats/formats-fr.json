@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "convivialite",
+    "label": "Convivialité"
+  },
+  {
+    "slug": "pouvoir-d-agir",
+    "label": "Pouvoir d'agir"
+  },
+  {
+    "slug": "ouverture-d-esprit",
+    "label": "Ouverture d'esprit"
+  },
+  {
+    "slug": "terrasse-ouverte",
+    "label": "Terrasse ouverte",
+    "parent": "convivialite"
+  },
+  {
+    "slug": "restaurant-a-domicile",
+    "label": "Restaurant à domicile",
+    "parent": "convivialite"
+  },
+  {
+    "slug": "conference",
+    "label": "Conférence",
+    "parent": "ouverture-d-esprit"
+  },
+  {
+    "slug": "chants",
+    "label": "Chants",
+    "parent": "convivialite"
+  },
+  {
+    "slug": "accelerateurs-de-projets",
+    "label": "Accélérateurs de projets",
+    "parent": "pouvoir-d-agir"
+  },
+  {
+    "slug": "cercle-de-parole",
+    "label": "Cercle de parole",
+    "parent": "ouverture-d-esprit"
+  },
+  {
+    "slug": "cine-debat",
+    "label": "Ciné-débat",
+    "parent": "ouverture-d-esprit"
+  },
+  {
+    "slug": "co-apprentissage",
+    "label": "Co-apprentissage",
+    "parent": "pouvoir-d-agir"
+  },
+  {
+    "slug": "debat-mouvant",
+    "label": "Débat mouvant",
+    "parent": "ouverture-d-esprit"
+  },
+  {
+    "slug": "place-du-marche",
+    "label": "Place du marché",
+    "parent": "pouvoir-d-agir"
+  },
+  {
+    "slug": "jeux",
+    "label": "Jeux",
+    "parent": "convivialite"
+  },
+  {
+    "slug": "formation",
+    "label": "Formation",
+    "parent": "pouvoir-d-agir"
+  },
+  {
+    "slug": "chantier-participatif",
+    "label": "Chantier participatif",
+    "parent": "pouvoir-d-agir"
+  },
+  {
+    "slug": "soiree-festive",
+    "label": "Soirée festive",
+    "parent": "convivialite"
+  },
+  {
+    "slug": "musique",
+    "label": "Musique",
+    "parent": "convivialite"
+  },
+  {
+    "slug": "club-de-lecture",
+    "label": "Club de lecture",
+    "parent": "ouverture-d-esprit"
+  },
+  {
+    "slug": "reunion-rencontre",
+    "label": "Réunion-rencontre",
+    "parent": "pouvoir-d-agir"
+  },
+  {
+    "slug": "theatre",
+    "label": "Théâtre",
+    "parent": "convivialite"
+  },
+  {
+    "slug": "partage-de-pratiques",
+    "label": "Partage de pratiques",
+    "parent": "pouvoir-d-agir"
+  },
+  {
+    "slug": "repas-partage",
+    "label": "Repas partagé",
+    "parent": "convivialite"
+  }
+]

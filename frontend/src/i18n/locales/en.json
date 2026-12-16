@@ -193,12 +193,5 @@
     "link_copied": "Link copied",
     "link_copy_error": "The link could not be copied",
     "link_invalid": "This share link is no longer valid"
-  },
-  "apods": {
-    "error": {
-      "app_status_unavailable": "Unable to check app status",
-      "app_offline": "The app backend is offline",
-      "app_not_listening": "The app is not listening to {{uri}}"
-    }
   }
 }

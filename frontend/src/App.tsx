@@ -43,7 +43,6 @@ const App = () => (
             { name: 'event', list: '/events', show: '/events/:id', create: '/events/create', edit: '/events/:id/edit' },
             { name: 'location' },
             { name: 'profile' },
-            { name: 'group' },
             {
               name: 'format',
               list: '/formats',

@@ -1,0 +1,57 @@
+{
+  "$schema": "./node_modules/@activitypods/app-manifest/schema.json",
+  "name": "Welcome to my place",
+  "description": {
+    "en": "Foster living together based on welcome, trust and mutual aid",
+    "fr": "Favoriser un vivre ensemble basé sur l’accueil, la confiance et l’entraide"
+  },
+  "thumbnail": "logo192.png",
+  "supportedLocales": [
+    "en",
+    "fr"
+  ],
+  "accessNeeds": {
+    "@user": {
+      "required": [
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Event",
+          "accessMode": [
+            "acl:Read",
+            "acl:Write",
+            "acl:Control"
+          ]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/vcard/Location",
+          "accessMode": [
+            "acl:Read",
+            "acl:Write",
+            "acl:Control"
+          ]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Profile",
+          "accessMode": [
+            "acl:Read",
+            "acl:Write"
+          ]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/File",
+          "accessMode": [
+            "acl:Read",
+            "acl:Write"
+          ]
+        },
+        "apods:ReadInbox",
+        "apods:ReadOutbox",
+        "apods:PostOutbox",
+        "apods:CreateWacGroup",
+        "apods:CreateCollection",
+        "apods:UpdateWebId",
+        "interop:ReadRoles",
+        "apods:IssueCredentials"
+      ]
+    }
+  }
+}

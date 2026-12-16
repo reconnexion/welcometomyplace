@@ -194,12 +194,5 @@
     "link_copied": "Lien copié",
     "link_copy_error": "Le lien n'a pas pu être copié",
     "link_invalid": "Ce lien de partage n'est plus valide"
-  },
-  "apods": {
-    "error": {
-      "app_status_unavailable": "Impossible de vérifier le statut de l'application",
-      "app_offline": "L'application est hors ligne",
-      "app_not_listening": "L'application n'écoute pas {{uri}}"
-    }
   }
 }

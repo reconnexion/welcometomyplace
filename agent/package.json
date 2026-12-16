@@ -1,0 +1,22 @@
+{
+  "name": "agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "NODE_ENV=production node src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@activitypods/agent": "2.4.0-next.2",
+    "@rdfjs/data-model": "^2.1.1",
+    "moleculer": "^0.14.35"
+  },
+  "devDependencies": {
+    "@types/rdfjs__data-model": "^2.0.9"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,17 +1,17 @@
 import { useTranslation } from 'react-i18next';
-import { useGetIdentity } from '@refinedev/core';
+import { useGetIdentity, useLogout } from '@refinedev/core';
 import { Avatar, Button, Dropdown, Grid, Space } from 'antd';
 import { AppstoreOutlined, DatabaseOutlined, LogoutOutlined, SettingOutlined, TeamOutlined, UserOutlined } from '@ant-design/icons';
 import { Link, useLocation } from 'react-router';
 
 import useNodeinfo from '../../hooks/useNodeinfo';
 import urlJoin from '../../utils/urlJoin';
-import { authProvider } from '../../providers';
 import type { Identity } from '../../types';
 
 const UserMenu = () => {
   const { t } = useTranslation();
   const { data: identity, isLoading } = useGetIdentity<Identity>();
+  const { mutate: logout } = useLogout();
   const screens = Grid.useBreakpoint();
   const location = useLocation();
   // The Pod provider's own frontend (network/apps/data/settings pages all live there, not in
@@ -32,15 +32,6 @@ const UserMenu = () => {
   }
 
   const frontendUrl = nodeinfo?.metadata?.frontend_url;
-
-  // Bypass useLogout()'s mutation: the package's authProvider.logout() hardcodes a redirect to
-  // this app's own /login, and there's no way to override that from the caller. Calling
-  // authProvider.logout() directly still clears the session correctly; the full-page navigation
-  // that follows discards all React/Refine state on its own, so there's nothing left to clean up.
-  const handleLogout = async () => {
-    await authProvider.logout({});
-    window.location.href = frontendUrl || '/login';
-  };
 
   return (
     <Dropdown
@@ -90,7 +81,7 @@ const UserMenu = () => {
             key: 'logout',
             label: t('actions.logout'),
             icon: <LogoutOutlined />,
-            onClick: () => handleLogout()
+            onClick: () => logout()
           }
         ]
       }}

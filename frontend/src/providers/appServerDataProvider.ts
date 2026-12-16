@@ -2,12 +2,7 @@ import type { DataProvider } from '@refinedev/core';
 import type { AuthProvider } from '@activitypods/refine-providers';
 import { applyFilters, applySorters, arrayOf, fetchJson, normalizeRecord } from '@activitypods/refine-providers/utils';
 
-import urlJoin from '../utils/urlJoin';
-import { BACKEND_URL } from '../config/env';
-
-// The backend's own merged JSON-LD context (apods/interop/skos/... prefixes, with reference
-// properties correctly typed `@type: "@id"`) — see providers/index.ts for why this matters.
-const JSON_CONTEXT = ['https://www.w3.org/ns/activitystreams', urlJoin(new URL(BACKEND_URL).origin, '.well-known/context.jsonld')];
+import { JSON_CONTEXT } from '../config/jsonld';
 
 type AppServerResourceConfig = {
   /** Full URL of the LDP container this resource lives in, on the app's own backend. */

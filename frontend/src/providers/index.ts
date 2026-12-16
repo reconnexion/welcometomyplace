@@ -1,7 +1,8 @@
 import { authProvider as apAuthProvider, dataProvider as apDataProvider } from '@activitypods/refine-providers';
 import { fetchJson, fetchWithSession, normalizeRecord } from '@activitypods/refine-providers/utils';
 import urlJoin from '../utils/urlJoin';
-import { BACKEND_URL, CLIENT_ID, SHAPE_REPOSITORY_URL } from '../config/env';
+import { CLIENT_ID, FORMATS_CONTAINER_URL, SHAPE_REPOSITORY_URL } from '../config/env';
+import { JSON_CONTEXT } from '../config/jsonld';
 import appServerDataProvider from './appServerDataProvider';
 import { capabilityTokenFor, getCurrentCapabilityToken } from '../utils/capability';
 
@@ -30,11 +31,7 @@ const readAuthProvider: typeof authProvider = {
   }
 };
 
-/** Merges in the backend's own JSON-LD context (`apods`, `interop`, `skos`... prefixes, with
- *  reference properties like `apods:hasFormat` correctly typed `@type: "@id"`), matching the old
- *  app's `dataProvider.js`. Without it, `apods:`-prefixed reference fields still get submitted,
- *  but as plain string literals rather than resource links — silently unusable server-side. */
-export const JSON_CONTEXT = ['https://www.w3.org/ns/activitystreams', urlJoin(new URL(BACKEND_URL).origin, '.well-known/context.jsonld')];
+export { JSON_CONTEXT };
 
 /** Resources living on the logged-in user's own Pod, discovered via shape trees. */
 const podDataProvider = apDataProvider({
@@ -49,9 +46,6 @@ const podDataProvider = apDataProvider({
     },
     profile: {
       shapeTreeUri: urlJoin(SHAPE_REPOSITORY_URL, 'shapetrees/as/Profile')
-    },
-    group: {
-      shapeTreeUri: urlJoin(SHAPE_REPOSITORY_URL, 'shapetrees/vcard/Group')
     }
   }
 });
@@ -83,7 +77,7 @@ export const formatDataProvider = appServerDataProvider({
   authProvider,
   resources: {
     format: {
-      containerUri: urlJoin(BACKEND_URL, 'apods/event-format'),
+      containerUri: FORMATS_CONTAINER_URL,
       types: 'apods:EventFormat'
     }
   }
