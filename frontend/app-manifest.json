@@ -1,6 +1,9 @@
 {
   "$schema": "./node_modules/@activitypods/app-manifest/schema.json",
-  "name": "Welcome to my place",
+  "name": {
+    "en": "Welcome to my place",
+    "fr": "Bienvenue chez moi"
+  },
   "description": {
     "en": "Foster living together based on welcome, trust and mutual aid",
     "fr": "Favoriser un vivre ensemble basé sur l’accueil, la confiance et l’entraide"

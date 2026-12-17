@@ -6,10 +6,10 @@ import { appManifest } from '@activitypods/app-manifest/vite';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '..', '');
 
-  // The name and description of the manifest, unless the deployment gives others (e.g. "Bienvenue chez moi")
+  // The name and description of the manifest, unless the deployment gives others
   const manifest = JSON.parse(readFileSync(new URL('app-manifest.json', import.meta.url), 'utf8'));
   const lang = env.VITE_APP_LANG || 'en';
-  process.env.VITE_APP_NAME = env.VITE_APP_NAME || manifest.name;
+  process.env.VITE_APP_NAME = env.VITE_APP_NAME || manifest.name[lang];
   process.env.VITE_APP_DESCRIPTION = env.VITE_APP_DESCRIPTION || manifest.description[lang];
 
   return {
