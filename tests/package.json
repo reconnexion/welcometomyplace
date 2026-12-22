@@ -1,9 +1,16 @@
 {
-  "name": "welcometomyplace-tests",
+  "name": "tests",
+  "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "start-servers": "docker compose up -d",
     "stop-servers": "docker compose down",
-    "test": "NODE_PATH=../backend/node_modules node --require ./env.js --test --test-concurrency=1 --test-force-exit --test-timeout=900000"
+    "test": "node --test --test-concurrency=1 --test-force-exit --test-timeout=900000"
+  },
+  "dependencies": {
+    "@activitypods/agent": "2.4.0-next.4",
+    "ioredis": "^5.4.1",
+    "moleculer": "^0.14.35"
   }
 }

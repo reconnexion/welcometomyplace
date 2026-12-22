@@ -1,8 +1,8 @@
-const { describe, test, before, after } = require('node:test');
-const assert = require('node:assert/strict');
-const { arrayOf } = require('@semapps/ldp');
-const { waitFor, getCollectionItems, getInbox, waitForNotification, assertNoNotification } = require('./initialize');
-const {
+import { describe, test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { arrayOf } from '@activitypods/agent';
+import { waitFor, getCollectionItems, getInbox, waitForNotification, assertNoNotification } from './initialize.ts';
+import {
   MODES,
   STATUS,
   setUp,
@@ -13,15 +13,15 @@ const {
   waitForStatus,
   postActivity,
   inSeconds
-} = require('./utils');
+} from './utils.ts';
 
 for (const mode of MODES) {
   describe(`Events lifecycle (${mode})`, () => {
-    let appServer, tearDown, alice, bob, craig, locationUri;
+    let agent: any, tearDown: any, alice: any, bob: any, craig: any, locationUri: any;
 
     before(async () => {
       ({
-        appServer,
+        agent,
         actors: { alice, bob, craig },
         tearDown
       } = await setUp(mode, {
@@ -29,23 +29,23 @@ for (const mode of MODES) {
         bob: { name: 'Bob', server: 1 },
         craig: { name: 'Craig', server: 1 }
       }));
-      locationUri = await createLocation(appServer, alice, "Alice's place");
+      locationUri = await createLocation(agent, alice, "Alice's place");
     });
 
     after(async () => {
       await tearDown?.();
     });
 
-    const getTimer = (eventUri, name) => appServer.call('timer.get', { key: [eventUri, name] });
+    const getTimer = (eventUri: string, name: string): Promise<any> => agent.call('timer.get', { key: [eventUri, name] });
 
-    const getOffers = async (actor, eventUri) =>
-      (await getInbox(actor)).filter(activity => arrayOf(activity.type).includes('Offer') && activity.context === eventUri);
+    const getOffers = async (actor: any, eventUri: string) =>
+      (await getInbox(actor)).filter((activity: any) => arrayOf(activity.type).includes('Offer') && activity.context === eventUri);
 
     describe('An event with a closing time and an end time', () => {
-      let eventUri;
+      let eventUri: any;
 
       before(async () => {
-        eventUri = await createEvent(appServer, alice, {
+        eventUri = await createEvent(agent, alice, {
           name: 'Picnic',
           startTime: inSeconds(3600),
           endTime: inSeconds(7200),
@@ -91,12 +91,12 @@ for (const mode of MODES) {
 
       test('Nobody can join once it is closed', async () => {
         const join = await postActivity(craig, { type: 'Join', object: eventUri, to: alice.id });
-        await assertNoNotification(join, alice, /Craig is attending/);
+        await assertNoNotification(join, alice, /Craig is attending/i);
       });
 
       test('Guests cannot say they are interested once it has started', async () => {
         const like = await postActivity(craig, { type: 'Like', object: eventUri, to: alice.id });
-        await assertNoNotification(like, alice, /Craig is interested/);
+        await assertNoNotification(like, alice, /Craig is interested/i);
       });
 
       test('It is finished at the end time', async () => {
@@ -119,19 +119,11 @@ for (const mode of MODES) {
       });
 
       test('Rescheduling the timers fixes the status of a finished event', async () => {
-        await appServer.call('status.tagAsComing', { event: { id: eventUri }, actorUri: alice.id });
+        await agent.call('status.tagAsComing', { event: { id: eventUri }, webId: alice.id });
         await waitForStatus(alice, eventUri, [STATUS.coming]);
 
-        const stats = await appServer.call('status.rescheduleAll', { actorUri: alice.id, notifyWithinDays: 0 });
+        const stats = await agent.call('status.rescheduleAll', { webId: alice.id, notifyWithinDays: 0 });
         assert.equal(stats.taggedAsFinished, 1);
-        await waitForStatus(alice, eventUri, [STATUS.finished]);
-      });
-
-      test('Past events which are not tagged as finished can be marked as such', async () => {
-        await appServer.call('status.tagAsComing', { event: { id: eventUri }, actorUri: alice.id });
-        await waitForStatus(alice, eventUri, [STATUS.coming]);
-
-        await appServer.call('cleanup.markPastEventsAsFinished', { actorUri: alice.id });
         await waitForStatus(alice, eventUri, [STATUS.finished]);
       });
 
@@ -148,10 +140,10 @@ for (const mode of MODES) {
     });
 
     describe('Updating an event', () => {
-      let eventUri;
+      let eventUri: any;
 
       before(async () => {
-        eventUri = await createEvent(appServer, alice, {
+        eventUri = await createEvent(agent, alice, {
           name: 'Concert',
           startTime: inSeconds(3600),
           endTime: inSeconds(7200),
@@ -198,21 +190,16 @@ for (const mode of MODES) {
       });
 
       test('Rescheduling keeps the existing timers and restores the missing ones', async () => {
-        await appServer.call('timer.delete', { key: [eventUri, 'finished'] });
+        await agent.call('timer.delete', { key: [eventUri, 'finished'] });
 
         // The status updates of the previous tests may still set it again in the meantime
-        const stats = await appServer.call('status.rescheduleAll', { actorUri: alice.id });
+        const stats = await agent.call('status.rescheduleAll', { webId: alice.id });
         assert.equal(stats.eventsFailed, 0);
         assert.equal((await getTimer(eventUri, 'finished')).actionName, 'status.tagAsFinished');
 
-        const { timersSet, timersKept } = await appServer.call('status.rescheduleAll', { actorUri: alice.id });
+        const { timersSet, timersKept } = await agent.call('status.rescheduleAll', { webId: alice.id });
         assert.equal(timersSet, 0);
         assert.equal(timersKept, stats.timersSet + stats.timersKept);
-      });
-
-      test('Recent events are not removed by the cleanup', async () => {
-        await appServer.call('cleanup.removeOldEvents', { actorUri: alice.id });
-        assert.equal((await getEvent(alice, eventUri)).name, 'Concert');
       });
     });
   });

@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next';
 import { useGetIdentity } from '@refinedev/core';
 import { UserOutlined } from '@ant-design/icons';
 
@@ -20,11 +19,10 @@ type Props = {
  *  `openApp` redirect, which turned out to be unreliable (it resolves `type=as:Profile` against
  *  the wrong resource for a bare WebID). */
 const AttendeeAvatar = ({ actorUri }: Props) => {
-  const { t } = useTranslation();
   const { data: identity } = useGetIdentity<Identity>();
   const { data: profile } = useActorProfile(actorUri);
   const { data: nodeinfo } = useNodeinfo(identity?.id ? new URL(identity.id).host : undefined);
-  const name = profile?.['vcard:given-name'] || t('event.unknown_user');
+  const name = profile?.['vcard:given-name'] || formatUsername(actorUri);
   const photo = profile?.['vcard:photo'];
   const frontendUrl = nodeinfo?.metadata?.frontend_url;
 

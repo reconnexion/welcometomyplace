@@ -1,0 +1,7 @@
+{
+  "extends": "../agent/tsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": false
+  },
+  "include": ["*.ts"]
+}

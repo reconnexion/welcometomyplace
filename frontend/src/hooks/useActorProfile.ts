@@ -2,11 +2,17 @@ import { useQuery } from '@tanstack/react-query';
 
 import { authProvider, readResource } from '../providers';
 import { getCurrentCapabilityToken } from '../utils/capability';
+import { formatUsername } from '../utils/formatUsername';
 
 export type ActorProfile = {
   'vcard:given-name'?: string;
   'vcard:photo'?: string;
   [key: string]: any;
+};
+
+const getIconUrl = (icon: any): string | undefined => {
+  const first = Array.isArray(icon) ? icon[0] : icon;
+  return typeof first === 'string' ? first : first?.url;
 };
 
 /**
@@ -24,9 +30,19 @@ const useActorProfile = (actorUri?: string) => {
     queryKey: ['actor-profile', actorUri, !!token],
     queryFn: async () => {
       const { json: actor } = await readResource(actorUri!);
-      if (!actor.url) return null;
-      const { json: profile } = await readResource(actor.url);
-      return profile as ActorProfile;
+      if (actor.url) {
+        try {
+          const { json: profile } = await readResource(actor.url);
+          return profile as ActorProfile;
+        } catch (e: any) {
+          if (e.status !== 401 && e.status !== 403) throw e;
+        }
+      }
+      // The private profile is only visible to the contacts: fall back to the public profile
+      return {
+        'vcard:given-name': actor.name || formatUsername(actorUri!),
+        'vcard:photo': getIconUrl(actor.icon)
+      } as ActorProfile;
     },
     enabled: !!actorUri,
     staleTime: 5 * 60 * 1000

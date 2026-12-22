@@ -1,47 +1,50 @@
 name: wtmp-tests
 
-x-fuseki: &fuseki
-  image: semapps/jena-fuseki-webacl:v1.0.2
-  mem_limit: 1500m
+x-oxigraph: &oxigraph
+  image: activitypods/oxigraph:1
+  mem_limit: 1g
   environment:
     ADMIN_PASSWORD: admin
-    # Leave room for what TDB uses outside of the heap
-    JVM_ARGS: -Xmx700m -XX:+ExitOnOutOfMemoryError
 
 x-pod-provider: &pod-provider
   image: activitypods/backend:${ACTIVITYPODS_VERSION:-latest}
-  # Host network, so that the Pods, the app server (run by Jest) and the other Pod provider all
+  # Host network, so that the Pods, the agent (run by the tests) and the other Pod provider all
   # reach each other through the same http://localhost URLs
   network_mode: host
   mem_limit: 1500m
   depends_on:
-    - fuseki1
-    - fuseki2
-    - redis1
-    - redis2
-    - mailcatcher
+    oxigraph1:
+      condition: service_healthy
+    oxigraph2:
+      condition: service_healthy
+    redis1:
+      condition: service_started
+    redis2:
+      condition: service_started
+    mailcatcher:
+      condition: service_started
 
 services:
-  fuseki1:
-    <<: *fuseki
+  oxigraph1:
+    <<: *oxigraph
     ports:
-      - '3041:3030'
+      - '3241:3030'
 
-  fuseki2:
-    <<: *fuseki
+  oxigraph2:
+    <<: *oxigraph
     ports:
-      - '3042:3030'
+      - '3242:3030'
 
   # One Redis per Pod provider, as the Moleculer transporter uses pub/sub, which ignores databases
   redis1:
     image: redis:7-alpine
     ports:
-      - '6390:6379'
+      - '6392:6379'
 
   redis2:
     image: redis:7-alpine
     ports:
-      - '6391:6379'
+      - '6393:6379'
 
   mailcatcher:
     image: dockage/mailcatcher:0.7.1
@@ -52,25 +55,29 @@ services:
   pod1:
     <<: *pod-provider
     environment:
-      SEMAPPS_HOME_URL: http://localhost:3000/
-      SEMAPPS_PORT: 3000
-      SEMAPPS_FRONTEND_URL: http://localhost:5000/
-      SEMAPPS_SPARQL_ENDPOINT: http://localhost:3041/
-      SEMAPPS_QUEUE_SERVICE_URL: redis://localhost:6390/1
-      SEMAPPS_REDIS_TRANSPORTER_URL: redis://localhost:6390/2
-      SEMAPPS_REDIS_OIDC_PROVIDER_URL: redis://localhost:6390/3
+      SEMAPPS_HOME_URL: http://localhost:3200/
+      SEMAPPS_PORT: 3200
+      SEMAPPS_FRONTEND_URL: http://localhost:5200/
+      SEMAPPS_TRIPLESTORE_URL: http://localhost:3241/
+      SEMAPPS_TRIPLESTORE_USER: admin
+      SEMAPPS_TRIPLESTORE_PASSWORD: admin
+      SEMAPPS_QUEUE_SERVICE_URL: redis://localhost:6392/1
+      SEMAPPS_REDIS_TRANSPORTER_URL: redis://localhost:6392/2
+      SEMAPPS_REDIS_OIDC_PROVIDER_URL: redis://localhost:6392/3
       SEMAPPS_SMTP_HOST: localhost
       SEMAPPS_SMTP_PORT: 1026
 
   pod2:
     <<: *pod-provider
     environment:
-      SEMAPPS_HOME_URL: http://localhost:3100/
-      SEMAPPS_PORT: 3100
-      SEMAPPS_FRONTEND_URL: http://localhost:5100/
-      SEMAPPS_SPARQL_ENDPOINT: http://localhost:3042/
-      SEMAPPS_QUEUE_SERVICE_URL: redis://localhost:6391/1
-      SEMAPPS_REDIS_TRANSPORTER_URL: redis://localhost:6391/2
-      SEMAPPS_REDIS_OIDC_PROVIDER_URL: redis://localhost:6391/3
+      SEMAPPS_HOME_URL: http://localhost:3300/
+      SEMAPPS_PORT: 3300
+      SEMAPPS_FRONTEND_URL: http://localhost:5300/
+      SEMAPPS_TRIPLESTORE_URL: http://localhost:3242/
+      SEMAPPS_TRIPLESTORE_USER: admin
+      SEMAPPS_TRIPLESTORE_PASSWORD: admin
+      SEMAPPS_QUEUE_SERVICE_URL: redis://localhost:6393/1
+      SEMAPPS_REDIS_TRANSPORTER_URL: redis://localhost:6393/2
+      SEMAPPS_REDIS_OIDC_PROVIDER_URL: redis://localhost:6393/3
       SEMAPPS_SMTP_HOST: localhost
       SEMAPPS_SMTP_PORT: 1026

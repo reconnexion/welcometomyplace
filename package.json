@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "agent",
-    "frontend"
+    "frontend",
+    "tests"
   ],
   "scripts": {
     "dev": "concurrently -k -n agent,frontend \"yarn workspace agent dev\" \"yarn workspace frontend dev\"",

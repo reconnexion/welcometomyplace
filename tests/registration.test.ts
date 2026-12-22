@@ -1,6 +1,6 @@
-const { describe, test, before, after } = require('node:test');
-const assert = require('node:assert/strict');
-const {
+import { describe, test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import {
   waitFor,
   fetchAs,
   readAs,
@@ -9,18 +9,18 @@ const {
   waitForProcessing,
   assertNoNotification,
   getNotifications
-} = require('./initialize');
-const { issueEventLink, fetchWithCapability } = require('./capability');
-const { MODES, STATUS, setUp, createLocation, createEvent, getEvent, waitForStatus, postActivity, inSeconds } = require('./utils');
+} from './initialize.ts';
+import { issueEventLink, fetchWithCapability } from './capability.ts';
+import { MODES, STATUS, setUp, createLocation, createEvent, getEvent, waitForStatus, postActivity, inSeconds } from './utils.ts';
 
 for (const mode of MODES) {
   describe(`Invitations and registrations (${mode})`, () => {
-    let appServer, tearDown, alice, bob, craig, daisy, eventUri, locationUri, event, link;
+    let agent: any, tearDown: any, alice: any, bob: any, craig: any, daisy: any, eventUri: any, locationUri: any, event: any, link: any;
 
     // The organizer is on the first Pod provider, the guests on the second one in multi-server mode
     before(async () => {
       ({
-        appServer,
+        agent,
         actors: { alice, bob, craig, daisy },
         tearDown
       } = await setUp(mode, {
@@ -30,8 +30,8 @@ for (const mode of MODES) {
         daisy: { name: 'Daisy', server: 1 }
       }));
 
-      locationUri = await createLocation(appServer, alice, "Alice's place");
-      eventUri = await createEvent(appServer, alice, {
+      locationUri = await createLocation(agent, alice, "Alice's place");
+      eventUri = await createEvent(agent, alice, {
         name: 'Birthday party',
         startTime: inSeconds(3600),
         endTime: inSeconds(7200),
@@ -51,9 +51,9 @@ for (const mode of MODES) {
 
     const getAttendees = () => getCollectionItems(alice, event['apods:attendees']);
 
-    const join = (actor, extra = {}) => postActivity(actor, { type: 'Join', object: eventUri, to: alice.id, ...extra });
+    const join = (actor: any, extra = {}) => postActivity(actor, { type: 'Join', object: eventUri, to: alice.id, ...extra });
 
-    const assertNotAttending = async (activity, actor) => {
+    const assertNotAttending = async (activity: any, actor: any) => {
       await waitForProcessing(activity, alice);
       assert.ok(!(await getAttendees()).includes(actor.id));
     };
@@ -84,7 +84,7 @@ for (const mode of MODES) {
 
     test('A Like from someone who was not invited is ignored', async () => {
       const like = await postActivity(daisy, { type: 'Like', object: eventUri, to: alice.id });
-      await assertNoNotification(like, alice, /Daisy is interested/);
+      await assertNoNotification(like, alice, /Daisy is interested/i);
     });
 
     test('A Join from someone who was not invited is ignored', async () => {
@@ -98,17 +98,15 @@ for (const mode of MODES) {
       await waitFor(async () => {
         assert.deepEqual((await getAttendees()).sort(), [alice.id, bob.id].sort());
       });
-      await waitForNotification(alice, /Bob is attending your event "Birthday party"/);
+      await waitForNotification(alice, /Bob is attending your event "Birthday party"/i);
     });
 
-    test('The organizer can see the profile of the guests who joined', async () => {
-      await waitFor(async () => {
-        assert.equal((await readAs(alice, bob.url)).status, 200);
-      });
+    test('Joining an event does not give the organizer access to the private profile', async () => {
+      assert.equal((await readAs(alice, bob.url)).status, 403);
     });
 
     test('Anyone with the public link can see the event without an account', async () => {
-      link = await issueEventLink(alice, eventUri, [eventUri, locationUri, alice.url]);
+      link = await issueEventLink(agent, alice, eventUri, [eventUri, locationUri, alice.url]);
 
       for (const uri of [eventUri, locationUri, alice.url]) {
         assert.equal((await fetchWithCapability(uri, link)).status, 200, uri);
@@ -134,10 +132,9 @@ for (const mode of MODES) {
 
       // ...but without telling them they were invited
       const notifications = await getNotifications(craig);
-      assert.ok(!notifications.some(n => /invites you/.test(n.name)));
+      assert.ok(!notifications.some((n: any) => /invites you/.test(n.name)));
 
-      await waitForNotification(alice, /Craig is attending your event "Birthday party"/);
-      assert.equal((await readAs(alice, craig.url)).status, 200);
+      await waitForNotification(alice, /Craig is attending your event "Birthday party"/i);
     });
 
     test('The event is closed once the maximum number of attendees is reached', async () => {

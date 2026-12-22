@@ -2,6 +2,16 @@ import type { Context, ServiceSchema } from 'moleculer';
 import { arrayOf, PodActivitiesHandlerMixin } from '@activitypods/agent';
 import { eventActivityMatcher, getId } from '../config.ts';
 
+// Same as the frontend, as the context of the app cannot be used with the protected terms of credentials
+const CREDENTIAL_CONTEXT = [
+  'https://www.w3.org/ns/credentials/v2',
+  {
+    as: 'https://www.w3.org/ns/activitystreams#',
+    apods: 'http://activitypods.org/ns/core#',
+    acl: 'http://www.w3.org/ns/auth/acl#'
+  }
+];
+
 const attendanceNotification = (en: string, fr: string) => ({
   title: {
     en: `{{#if emitterProfile.vcard:given-name}}{{{emitterProfile.vcard:given-name}}}{{else}}{{{emitter.preferredUsername}}}{{/if}} ${en} "{{{activity.object.name}}}"`,
@@ -19,17 +29,6 @@ const RegistrationService: ServiceSchema = {
   name: 'registration',
   mixins: [PodActivitiesHandlerMixin],
   methods: {
-    // The organizer must be in the contacts WAC group of the attendee to see his profile (and write to him)
-    async addOrganizerToContacts(ctx: Context, organizerUri: string, attendeeUri: string) {
-      const attendee: any = await ctx.call('pod-resources.get', { resourceUri: attendeeUri, webId: attendeeUri });
-      await ctx.call('pod-wac-groups.addMember', {
-        groupUri: await ctx.call('pod-wac-groups.getUriFromCollectionUri', {
-          collectionUri: getId(attendee['apods:contacts'])
-        }),
-        memberUri: organizerUri,
-        webId: attendeeUri
-      });
-    },
     /**
      * Whether a Join from someone who was never invited is allowed by the credential of a public event link
      * (see frontend/src/utils/capability.ts). The URI of the credential is given by the instrument of the
@@ -44,7 +43,11 @@ const RegistrationService: ServiceSchema = {
 
       let capability: any;
       try {
-        capability = await ctx.call('pod-resources.get', { resourceUri: capabilityUri, webId: organizerUri });
+        capability = await ctx.call('pod-resources.get', {
+          resourceUri: capabilityUri,
+          jsonContext: CREDENTIAL_CONTEXT,
+          webId: organizerUri
+        });
       } catch {
         return false;
       }
@@ -64,9 +67,6 @@ const RegistrationService: ServiceSchema = {
   activities: {
     join: {
       match: eventActivityMatcher('Join'),
-      async onEmit(this: any, ctx: any, activity: any, webId: string) {
-        await this.addOrganizerToContacts(ctx, activity.object['dc:creator'], webId);
-      },
       async onReceive(this: any, ctx: any, activity: any, webId: string) {
         const event = activity.object;
         const eventUri = getId(event);
@@ -108,13 +108,6 @@ const RegistrationService: ServiceSchema = {
             },
             webId: organizerUri
           });
-
-          // The attendee couldn't read the event when the Join left his outbox, so onEmit didn't match
-          try {
-            await this.addOrganizerToContacts(ctx, organizerUri, activity.actor);
-          } catch (e) {
-            this.logger.warn(`Could not add ${organizerUri} to the contacts of ${activity.actor}: ${(e as Error).message}`);
-          }
         }
 
         await ctx.call('attendees.add', { collectionUri: event['apods:attendees'], itemUri: activity.actor, webId });
