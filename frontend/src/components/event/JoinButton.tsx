@@ -83,14 +83,35 @@ const JoinButton = ({ event, ...buttonProps }: Props) => {
     setPending(false);
   };
 
-  /** A visitor who followed a public link is sent off to create an account, and comes back here
-   *  with `?join=true` — at which point the registration they asked for is sent for them. */
-  const signupThenJoin = () => {
+  /** The visitor comes back here with `?join=true`, at which point the registration they asked
+   *  for is sent for them. */
+  const joinRedirect = () => {
     const params = new URLSearchParams();
     if (capabilityUri) params.set('cap', capabilityUri);
     params.set('join', 'true');
-    const redirect = `/events/${encodeURIComponent(event.id)}?${params.toString()}`;
-    navigate(`/signup?redirect=${encodeURIComponent(redirect)}`);
+    return encodeURIComponent(`/events/${encodeURIComponent(event.id)}?${params.toString()}`);
+  };
+
+  // A visitor who followed a public link must create an account first
+  const signupThenJoin = () => navigate(`/signup?redirect=${joinRedirect()}`);
+
+  // Logged in through a public link, they may not have registered the app yet
+  const join = async () => {
+    if (capabilityUri) {
+      setPending(true);
+      try {
+        const { installed, upgradeNeeded } = await authProvider.getAppStatus();
+        if (!installed || upgradeNeeded) {
+          navigate(`/login?register_app=1&redirect=${joinRedirect()}`);
+          return;
+        }
+      } catch (e: any) {
+        message.error(e.message);
+        setPending(false);
+        return;
+      }
+    }
+    post('Join');
   };
 
   const autoJoinDone = useRef(false);
@@ -131,7 +152,7 @@ const JoinButton = ({ event, ...buttonProps }: Props) => {
     </Button>
   ) : (
     <Button
-      onClick={() => post('Join')}
+      onClick={join}
       disabled={pending || isOrganizer || isClosed || isFinished}
       {...buttonProps}
     >
