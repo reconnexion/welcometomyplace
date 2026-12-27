@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { useOne, useParsed, useGetIdentity } from '@refinedev/core';
 import { useEffect } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { App, Col, Grid, Row, Space, Spin } from 'antd';
+import { App, Button, Col, Grid, Row, Space, Spin } from 'antd';
+import { CalendarOutlined } from '@ant-design/icons';
 
 import { APP_BAR_HEIGHT } from '../components/layout/AppBar';
 import EventDetails from '../components/event/EventDetails';
@@ -25,7 +26,9 @@ import useCapabilityImage from '../hooks/useCapabilityImage';
 import { authProvider } from '../providers';
 import type { Capability } from '../utils/capability';
 import { forgetEventLinks, rememberEventLink } from '../utils/eventLinks';
-import type { EventRecord, FormatRecord } from '../types';
+import { downloadEvent } from '../utils/eventCalendar';
+import { isEventFinished } from '../utils/eventStatus';
+import type { EventRecord, FormatRecord, Identity } from '../types';
 
 const { useBreakpoint } = Grid;
 
@@ -91,7 +94,7 @@ const EventShowContent = ({ capability, capabilityUri, linkInvalid }: ContentPro
   const screens = useBreakpoint();
   const isMobile = !screens.sm;
   const leaveEvent = useLeaveEvent();
-  const { data: identity } = useGetIdentity();
+  const { data: identity } = useGetIdentity<Identity>();
 
   const { result: event, query } = useOne<EventRecord>({
     resource: 'event',
@@ -133,6 +136,12 @@ const EventShowContent = ({ capability, capabilityUri, linkInvalid }: ContentPro
 
   if (query.isLoading || !event) return <Loading />;
 
+  const canAddToCalendar =
+    identity?.id &&
+    attendeeUris.includes(identity.id) &&
+    !isEventFinished(event) &&
+    Date.parse(event.endTime) > Date.parse(event.startTime);
+
   return (
     <>
       <div style={{ backgroundColor: '#fff', paddingTop: 24, paddingBottom: 8 }}>
@@ -168,6 +177,11 @@ const EventShowContent = ({ capability, capabilityUri, linkInvalid }: ContentPro
           </Row>
           <div style={{ padding: '16px 0' }}>
             <EventDetails event={event} orientation={isMobile ? 'vertical' : 'horizontal'} />
+            {canAddToCalendar && (
+              <Button icon={<CalendarOutlined />} onClick={() => downloadEvent(event)} style={{ marginTop: 16 }}>
+                {t('event.add_to_calendar')}
+              </Button>
+            )}
           </div>
         </div>
       </div>
