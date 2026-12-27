@@ -142,6 +142,7 @@
     "my_events": "Dashboard",
     "join": "Join",
     "leave": "Leave",
+    "add_to_calendar": "Add to calendar (.ics)",
     "event_joined": "You have joined this event",
     "event_left": "You have left this event",
     "event_closed": "This event is closed",

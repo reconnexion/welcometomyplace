@@ -143,6 +143,7 @@
     "my_events": "Tableau de bord",
     "join": "Je m'inscris",
     "leave": "Je me désinscris",
+    "add_to_calendar": "Ajouter au calendrier (.ics)",
     "event_joined": "Vous vous êtes bien inscrit à cette rencontre",
     "event_left": "Vous vous êtes bien désinscrit de cette rencontre",
     "event_closed": "Les inscriptions sont fermées",
